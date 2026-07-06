@@ -1,5 +1,7 @@
 # Vehicle Speed Detection on AWS
-
+<p align="center">
+  <img src="AWS_reference_architecture/未命名绘图.jpg">
+</p>
 Vehicle Speed Detection on AWS is a driving-behavior analytics platform that turns raw telemetry into live driver insights. It combines Spark-based batch or streaming processing with a Flask dashboard so teams can monitor overspeeding, fatigue risk, speed trends, and time-window summaries in one place.
 
 The system is designed for a practical end-to-end workflow:
