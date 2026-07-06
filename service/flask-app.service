@@ -1,0 +1,12 @@
+[Unit]
+Description=Flask App Service
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/project
+ExecStart=/home/ubuntu/project/run_server.sh
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

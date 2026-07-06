@@ -1,0 +1,43 @@
+FROM eclipse-temurin:8-jdk-jammy
+
+ARG SPARK_VERSION=3.1.2
+ARG HADOOP_PROFILE=3.2
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    SPARK_HOME=/opt/spark \
+    APP_HOME=/opt/app \
+    PATH=/opt/spark/bin:/opt/spark/sbin:$PATH \
+    PYSPARK_PYTHON=python3 \
+    PYSPARK_DRIVER_PYTHON=python3 \
+    FULL_LOAD=true
+
+RUN apt-get update \
+    ; apt-get install -y --no-install-recommends \
+        python3 \
+        python3-pip \
+        curl \
+        ca-certificates \
+        tini \
+        procps \
+    ; rm -rf /var/lib/apt/lists/*
+
+RUN curl -fsSL "https://archive.apache.org/dist/spark/spark-${SPARK_VERSION}/spark-${SPARK_VERSION}-bin-hadoop${HADOOP_PROFILE}.tgz" \
+    | tar -xz -C /opt \
+    && mv "/opt/spark-${SPARK_VERSION}-bin-hadoop${HADOOP_PROFILE}" "${SPARK_HOME}"
+
+WORKDIR ${APP_HOME}
+
+COPY requirements.txt ./requirements.txt
+RUN pip3 install --no-cache-dir -r requirements.txt
+
+COPY . .
+RUN chmod +x /opt/app/spark-entrypoint.sh
+
+RUN mkdir -p /tmp/spark-events \
+    && printf "spark.eventLog.enabled true\nspark.eventLog.dir file:/tmp/spark-events\nspark.history.fs.logDirectory file:/tmp/spark-events\nspark.history.ui.port 18080\n" > ${SPARK_HOME}/conf/spark-defaults.conf
+
+EXPOSE 4040 18080
+
+ENTRYPOINT ["/usr/bin/tini", "--"]
+
+CMD ["/opt/app/spark-entrypoint.sh"]

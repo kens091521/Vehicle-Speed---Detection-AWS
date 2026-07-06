@@ -1,0 +1,51 @@
+[Wed Mar 25 18:16:53 UTC 2026] Running Spark job...
+OpenJDK 64-Bit Server VM warning: Insufficient space for shared memory file:
+   14745
+Try using the -Djava.io.tmpdir= option to select an alternate temp location.
+
+OpenJDK 64-Bit Server VM warning: Insufficient space for shared memory file:
+   14742
+Try using the -Djava.io.tmpdir= option to select an alternate temp location.
+
+[Wed Mar 25 18:16:54 UTC 2026] Update completed
+[Wed Mar 25 18:17:10 UTC 2026] Running Spark job...
+OpenJDK 64-Bit Server VM warning: Insufficient space for shared memory file:
+   14776
+Try using the -Djava.io.tmpdir= option to select an alternate temp location.
+
+OpenJDK 64-Bit Server VM warning: Insufficient space for shared memory file:
+   14773
+Try using the -Djava.io.tmpdir= option to select an alternate temp location.
+
+:: loading settings :: url = jar:file:/home/ubuntu/spark/jars/ivy-2.4.0.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /home/ubuntu/.ivy2/cache
+The jars for the packages stored in: /home/ubuntu/.ivy2/jars
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-9146a6f8-1a8e-4b32-993b-a06a51a578a3;1.0
+	confs: [default]
+	found org.apache.hadoop#hadoop-aws;3.2.0 in central
+	found com.amazonaws#aws-java-sdk-bundle;1.11.375 in central
+Exception in thread "main" java.io.IOException: No space left on device
+	at java.io.FileOutputStream.writeBytes(Native Method)
+	at java.io.FileOutputStream.write(FileOutputStream.java:326)
+	at sun.nio.cs.StreamEncoder.writeBytes(StreamEncoder.java:221)
+	at sun.nio.cs.StreamEncoder.implFlushBuffer(StreamEncoder.java:291)
+	at sun.nio.cs.StreamEncoder.implFlush(StreamEncoder.java:295)
+	at sun.nio.cs.StreamEncoder.flush(StreamEncoder.java:141)
+	at java.io.OutputStreamWriter.flush(OutputStreamWriter.java:229)
+	at java.io.BufferedWriter.flush(BufferedWriter.java:254)
+	at java.util.Properties.store0(Properties.java:844)
+	at java.util.Properties.store(Properties.java:818)
+	at org.apache.ivy.core.resolve.ResolveEngine.resolve(ResolveEngine.java:327)
+	at org.apache.ivy.Ivy.resolve(Ivy.java:523)
+	at org.apache.spark.deploy.SparkSubmitUtils$.resolveMavenCoordinates(SparkSubmit.scala:1427)
+	at org.apache.spark.deploy.DependencyUtils$.resolveMavenDependencies(DependencyUtils.scala:54)
+	at org.apache.spark.deploy.SparkSubmit.prepareSubmitEnvironment(SparkSubmit.scala:308)
+	at org.apache.spark.deploy.SparkSubmit.org$apache$spark$deploy$SparkSubmit$$runMain(SparkSubmit.scala:894)
+	at org.apache.spark.deploy.SparkSubmit.doRunMain$1(SparkSubmit.scala:180)
+	at org.apache.spark.deploy.SparkSubmit.submit(SparkSubmit.scala:203)
+	at org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:90)
+	at org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1039)
+	at org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1048)
+	at org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)
+[Wed Mar 25 18:17:12 UTC 2026] Update completed

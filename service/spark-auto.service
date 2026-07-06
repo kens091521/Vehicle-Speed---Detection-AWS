@@ -1,0 +1,14 @@
+[Unit]
+Description=Spark Auto Update Service
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/project
+Type=simple
+ExecStart=/home/ubuntu/project/auto_update.sh
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

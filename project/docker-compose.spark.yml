@@ -1,0 +1,22 @@
+services:
+  spark-job:
+    build:
+      context: .
+      dockerfile: Dockerfile.spark
+    container_name: driving-spark
+    restart: unless-stopped
+    environment:
+      AWS_ACCESS_KEY_ID: 
+      AWS_SECRET_ACCESS_KEY: 
+      AWS_DEFAULT_REGION: us-east-2
+      AWS_EC2_METADATA_DISABLED: "true"
+      SPARK_UPDATE_INTERVAL_MINUTES: "5"
+    ports:
+      - "4040:4040"
+      - "18080:18080"
+    working_dir: /opt/app
+    volumes:
+      - spark-checkpoint:/tmp
+
+volumes:
+  spark-checkpoint:
